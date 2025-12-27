@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>Sign in</title>
+        <link rel="stylesheet" href="styles.css" />
+    </head>
+    <body>
+        <div class="container">
+            <form id="login-form" class="card" novalidate>
+                <h1>Sign in</h1>
+                <div class="field">
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email" required autocomplete="username" />
+                    <span class="error" id="email-error"></span>
+                </div>
+
+                <div class="field">
+                    <label for="password">Password</label>
+                    <input id="password" name="password" type="password" required autocomplete="current-password" />
+                    <span class="error" id="password-error"></span>
+                </div>
+
+                <div class="actions">
+                    <button type="submit" id="submit">
+                        <span class="icon-wrap">
+                            <i data-lucide="lock" class="icon-lock"></i>
+                            <i data-lucide="loader" class="icon-loader hidden"></i>
+                            <i data-lucide="check-circle" class="icon-check hidden"></i>
+                        </span>
+                        <span>Sign in</span>
+                    </button>
+                </div>
+
+                <p class="note">Demo: any non-empty credentials accepted.</p>
+            </form>
+
+            <div id="message" class="message hidden"></div>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/lucide.min.js"></script>
+        <script src="script.js"></script>
+    </body>
+</html>

@@ -1,0 +1,55 @@
+/* Basic responsive login styles */
+:root{
+  --bg:#f3f6fb;
+  --card:#ffffff;
+  --accent:#2563eb;
+  --muted:#6b7280;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background:linear-gradient(180deg, var(--bg), #eef4ff);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+}
+.container{width:100%;max-width:420px}
+.card{
+  background:var(--card);
+  padding:28px;
+  border-radius:12px;
+  box-shadow:0 6px 20px rgba(32,33,36,0.08);
+}
+h1{margin:0 0 18px 0;font-size:22px}
+.field{margin-bottom:14px}
+label{display:block;margin-bottom:6px;font-size:13px;color:var(--muted)}
+input[type="email"],input[type="password"]{
+  width:100%;padding:10px 12px;border:1px solid #e6e9ef;border-radius:8px;font-size:15px;
+}
+input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(37,99,235,0.08)}
+.error{display:block;color:#b91c1c;font-size:12px;height:14px;margin-top:6px}
+.actions{display:flex;justify-content:flex-end;margin-top:6px}
+button{background:var(--accent);color:#fff;border:none;padding:10px 14px;border-radius:8px;font-weight:600;cursor:pointer}
+button:active{transform:translateY(1px)}
+.note{margin-top:12px;font-size:13px;color:var(--muted)}
+.message{margin-top:14px;padding:12px;border-radius:8px}
+.message.hidden{display:none}
+.message.success{background:#ecfdf5;color:#064e3b}
+.message.error{background:#fff1f2;color:#7f1d1d}
+/* Icon helpers and animations */
+.icon{display:inline-flex;align-items:center}
+.icon svg{width:18px;height:18px;vertical-align:middle;margin-right:8px}
+.icon-wrap{display:inline-flex;align-items:center;margin-right:8px}
+.hidden{display:none!important}
+
+/* loader spin */
+.spin{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* draw animation for check icon */
+.draw path{stroke-dasharray:80;stroke-dashoffset:80;animation:draw 600ms ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media (max-width:460px){.card{padding:20px;border-radius:10px}}
