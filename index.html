@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>Sign in</title>
+        <link rel="stylesheet" href="styles.css" />
+    </head>
+    <body>
+        <div class="container">
+            <form id="login-form" class="card" novalidate>
+                <div class="split">
+                    <div class="left">
+                        <div class="brand">
+                            <img src="https://placehold.co/64x64?text=Logo" alt="Logo" />
+                            <h2>Welcome back</h2>
+                            <p>Sign in to continue to your dashboard</p>
+                        </div>
+                        <div class="promo">New here? <a href="#">Create an account</a></div>
+                    </div>
+
+                    <div class="right">
+                        <h1>Sign in</h1>
+
+                        <div class="field">
+                            <label for="email">Email</label>
+                            <div class="input-with-icon">
+                                <i data-lucide="mail" class="icon icon-left"></i>
+                                <input id="email" name="email" type="email" required autocomplete="username" />
+                            </div>
+                            <span class="error" id="email-error"></span>
+                        </div>
+
+                        <div class="field">
+                            <label for="password">Password</label>
+                            <div class="input-with-icon">
+                                <i data-lucide="lock" class="icon icon-left icon-lock"></i>
+                                <input id="password" name="password" type="password" required autocomplete="current-password" />
+                                <button type="button" class="toggle-password" aria-label="Toggle password" aria-pressed="false">
+                                    <i data-lucide="eye" class="icon-eye"></i>
+                                    <i data-lucide="eye-off" class="icon-eye-off hidden"></i>
+                                </button>
+                            </div>
+                            <span class="error" id="password-error"></span>
+                        </div>
+
+                        <div class="meta">
+                            <label class="remember"><input type="checkbox" id="remember" /> Remember me</label>
+                            <a class="forgot" href="#">Forgot?</a>
+                        </div>
+
+                        <div class="actions">
+                            <button type="submit" id="submit" class="btn-primary">
+                                <span class="icon-wrap">
+                                    <i data-lucide="lock" class="icon-lock"></i>
+                                    <i data-lucide="loader" class="icon-loader hidden"></i>
+                                    <i data-lucide="check-circle" class="icon-check hidden"></i>
+                                </span>
+                                <span>Sign in</span>
+                            </button>
+                        </div>
+
+                        <div class="social">
+                            <button type="button" class="btn-social google"><i data-lucide="mail"></i> Google</button>
+                            <button type="button" class="btn-social github"><i data-lucide="github"></i> GitHub</button>
+                        </div>
+
+                        <p class="note">Demo: any non-empty credentials accepted.</p>
+                    </div>
+                </div>
+            </form>
+
+            <div id="message" class="message hidden"></div>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/lucide.min.js"></script>
+        <script src="script.js"></script>
+    </body>
+</html>

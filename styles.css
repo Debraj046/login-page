@@ -1,0 +1,78 @@
+/* Modern responsive login styles (split card) */
+:root{
+  --bg:#eef6ff;
+  --card:#ffffff;
+  --accent:#2563eb;
+  --accent-2:#7c3aed;
+  --muted:#6b7280;
+  --glass: rgba(255,255,255,0.6);
+  --shadow: 0 8px 30px rgba(32,33,36,0.12);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background:linear-gradient(180deg, var(--bg), #f8fbff);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:32px;
+}
+.container{width:100%;max-width:920px}
+.card{
+  background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.96));
+  padding:0;
+  border-radius:14px;
+  box-shadow:var(--shadow);
+  overflow:hidden;
+  display:flex;
+}
+.split{display:flex;width:100%}
+.left{
+  width:40%;min-width:240px;padding:32px;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;display:flex;flex-direction:column;justify-content:center;gap:18px;
+}
+.left .brand{display:flex;flex-direction:column;gap:12px}
+.left img{width:64px;height:64px;border-radius:12px;background:rgba(255,255,255,0.12);padding:8px}
+.left h2{margin:0;font-size:20px}
+.left p{margin:0;opacity:0.95}
+.left .promo{font-size:13px;opacity:0.95}
+.right{width:60%;padding:34px}
+h1{margin:0 0 18px 0;font-size:22px;color:#0f172a}
+.field{margin-bottom:14px}
+label{display:block;margin-bottom:8px;font-size:13px;color:var(--muted)}
+.input-with-icon{position:relative}
+.input-with-icon .icon-left{position:absolute;left:12px;top:50%;transform:translateY(-50%);opacity:0.6}
+.input-with-icon input{width:100%;padding:12px 44px 12px 42px;border:1px solid #eef2ff;border-radius:10px;font-size:15px;transition:box-shadow .18s ease,border-color .18s ease}
+.input-with-icon input:focus{outline:none;border-color:var(--accent);box-shadow:0 6px 24px rgba(37,99,235,0.08)}
+.toggle-password{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:none;background:transparent;padding:6px;border-radius:8px;cursor:pointer;color:var(--muted)}
+.toggle-password:focus{outline:none}
+.error{display:block;color:#b91c1c;font-size:12px;height:14px;margin-top:6px}
+.meta{display:flex;justify-content:space-between;align-items:center;margin-top:6px;margin-bottom:12px}
+.meta .remember{font-size:13px;color:var(--muted);display:inline-flex;align-items:center;gap:8px}
+.meta .forgot{font-size:13px;color:var(--accent);text-decoration:none}
+.actions{display:flex;justify-content:flex-end;margin-top:6px}
+.btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#fff;border:none;padding:10px 16px;border-radius:10px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px;box-shadow:0 8px 24px rgba(37,99,235,0.12)}
+.btn-primary:active{transform:translateY(1px)}
+.note{margin-top:12px;font-size:13px;color:var(--muted)}
+.message{margin-top:14px;padding:12px;border-radius:8px}
+.message.hidden{display:none}
+.message.success{background:#ecfdf5;color:#064e3b}
+.message.error{background:#fff1f2;color:#7f1d1d}
+.social{display:flex;gap:10px;margin-top:14px}
+.btn-social{flex:1;display:inline-flex;align-items:center;gap:8px;justify-content:center;padding:8px 10px;border-radius:10px;border:1px solid #e6e9ef;background:#fff;color:#0f172a;cursor:pointer}
+.btn-social.google{border-color:#e6f0ff}
+.btn-social.github{border-color:#e9edf3}
+.icon{display:inline-flex;align-items:center}
+.icon svg{width:18px;height:18px;vertical-align:middle}
+.icon-wrap{display:inline-flex;align-items:center;margin-right:8px}
+.hidden{display:none!important}
+/* loader spin */
+.spin{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* draw animation for check icon */
+.draw path{stroke-dasharray:80;stroke-dashoffset:80;animation:draw 600ms ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+/* Responsive */
+@media (max-width:860px){.left{display:none}.right{width:100%}.card{border-radius:12px}}
+@media (max-width:460px){.right{padding:20px}.input-with-icon input{padding:10px 40px 10px 38px;border-radius:8px}}
